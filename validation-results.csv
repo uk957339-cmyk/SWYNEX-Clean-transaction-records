@@ -1,0 +1,8 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Valid non-returned transaction,480.00 or equivalent,480,PASS,"Source record 2, ORD-0015"
+T02,Missing source file,Failed without output,Failed without output,PASS,Invoked with absent file in a temporary directory
+T03,Invalid calendar date,excluded_invalid,excluded_invalid,PASS,Quality log record 84
+T04,Missing unit price,excluded_invalid,excluded_invalid,PASS,Quality log record 37
+T05,Exact duplicates beyond first copy,25,25,PASS,Quality log disposition counts
+T06,Header-only CSV,0,0,PASS,Parsed clean output from temporary header-only source
+T07,Source-to-output reconciliation,525 = 483 + 25 + 17,525 = 483 + 25 + 17,PASS,"Source CSV, clean CSV and quality log"
